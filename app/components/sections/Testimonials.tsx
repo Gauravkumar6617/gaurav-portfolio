@@ -4,15 +4,14 @@ import { testimonials } from "@/lib/site";
 export default function Testimonials() {
   if (testimonials.length === 0) return null;
   return (
-    <section id="testimonials" className="scroll-mt-24">
-      <h2 className="text-4xl font-bold tracking-tight mb-8">WHAT CLIENTS SAY</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <section id="testimonials" className="wrap reveal py-16 md:py-24">
+      <h2 className="h2">What clients say</h2>
+      <div className="mt-8 grid gap-5 md:grid-cols-2">
         {testimonials.map((t) => (
-          <figure key={t.name} className="bg-zinc-900 border border-zinc-800 rounded-[24px] p-7">
-            <blockquote className="text-zinc-200 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-            <figcaption className="mt-4 text-sm">
-              <span className="font-bold text-white">{t.name}</span>
-              <span className="text-zinc-400"> · {t.role}</span>
+          <figure key={t.name} className="card p-6">
+            <blockquote className="text-lg">&ldquo;{t.quote}&rdquo;</blockquote>
+            <figcaption className="mt-4 text-sm text-muted">
+              <span className="font-semibold text-fg">{t.name}</span> · {t.role}
             </figcaption>
           </figure>
         ))}

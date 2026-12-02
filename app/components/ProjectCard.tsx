@@ -1,25 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { type Project, projectLinks, filled } from "@/lib/projects";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { type Project, projects, projectLinks, filled } from "@/lib/projects";
+import { MascotPanel, spriteFor } from "./Mascot";
 
 export function ProjectCover({ project, sizes, priority }: { project: Project; sizes: string; priority?: boolean }) {
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[32px] bg-zinc-900">
+    <div className="relative aspect-video overflow-hidden rounded-xl border border-line bg-accent-soft">
       {project.image ? (
-        <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          fill
-          sizes={sizes}
-          priority={priority}
-          className="object-cover group-hover:scale-105 transition duration-500"
-        />
+        <Image src={project.image.src} alt={project.image.alt} fill sizes={sizes} priority={priority} className="object-cover" />
       ) : (
-        // No screenshot yet: plain title cover instead of an empty box.
-        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-800 to-orange-950">
-          <span className="text-3xl md:text-4xl font-black tracking-tight text-zinc-300">{project.title}</span>
-        </div>
+        <MascotPanel slug={project.slug} className="absolute inset-0" />
       )}
     </div>
   );
@@ -29,13 +20,7 @@ export function ProjectLinks({ project }: { project: Project }) {
   return (
     <>
       {projectLinks(project).map((l) => (
-        <a
-          key={l.label}
-          href={l.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold border border-zinc-700 rounded-full px-4 py-1.5 hover:border-orange-500 hover:text-orange-400 transition"
-        >
+        <a key={l.label} href={l.url} target="_blank" rel="noopener noreferrer" className="btn-secondary !py-2">
           {l.label}
           <ArrowUpRight size={14} aria-hidden="true" />
         </a>
@@ -46,48 +31,43 @@ export function ProjectLinks({ project }: { project: Project }) {
 
 export function TechTags({ tech }: { tech: string[] }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {tech.map((t) => (
-        <span key={t} className="text-xs text-zinc-300 bg-zinc-900 border border-zinc-800 rounded-full px-3 py-1">
-          {t}
-        </span>
-      ))}
-    </div>
+    <ul className="flex flex-wrap gap-1.5">
+      {tech.map((t) => <li key={t} className="tag">{t}</li>)}
+    </ul>
   );
 }
 
+// Mascot, numbered accent rule, title + role, one-line result, tech, case study link.
 export default function ProjectCard({ project }: { project: Project }) {
-  const href = `/projects/${project.slug}`;
+  const { color, role } = spriteFor(project.slug);
+  const n = String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0");
   return (
-    <article>
-      <Link href={href} className="group block" aria-label={`${project.title} case study`}>
-        <ProjectCover project={project} sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw" />
-      </Link>
-      <div className="mt-6">
-        {project.event && (
-          <p className="text-orange-500 text-xs uppercase tracking-widest font-bold mb-1">{project.event}</p>
-        )}
-        <h3 className="text-2xl font-semibold mb-2">
-          <Link href={href} className="hover:text-orange-400 transition">
+    <article className="card lift group relative flex flex-col overflow-hidden">
+      <MascotPanel slug={project.slug} className="aspect-[16/10]" />
+      <div className="relative h-0.5" style={{ background: color }}>
+        <span
+          className="absolute -top-5 left-5 flex h-10 w-10 items-center justify-center rounded-full border-2 bg-surface font-mono text-sm font-semibold"
+          style={{ borderColor: color }}
+        >
+          {n}
+        </span>
+        <span aria-hidden="true" className="absolute -top-[5px] right-5 h-3 w-3 rotate-45" style={{ background: color }} />
+      </div>
+      <div className="flex flex-1 flex-col px-5 pt-8 pb-5">
+        <h3 className="flex flex-wrap items-baseline gap-x-2 text-lg font-semibold">
+          <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0">
             {project.title}
           </Link>
+          <span className="font-mono text-[11px] font-normal uppercase tracking-[0.14em] text-muted">· {role}</span>
         </h3>
-        <p className="text-zinc-300 text-sm mb-3">{project.summary}</p>
-        {filled(project.result) && (
-          <p className="text-sm text-zinc-300 mb-3">
-            <span className="text-lime-400 font-semibold">Result: </span>
-            {project.result}
-          </p>
-        )}
-        <TechTags tech={project.tech} />
-        <div className="flex flex-wrap items-center gap-2 mt-4">
-          <Link
-            href={href}
-            className="inline-flex items-center text-sm font-semibold bg-white text-black rounded-full px-4 py-1.5 hover:bg-orange-500 transition"
-          >
-            Case study
-          </Link>
-          <ProjectLinks project={project} />
+        <p className="mt-2 text-muted">{filled(project.result) ? project.result : project.summary}</p>
+        <div className="mt-auto pt-5">
+          {project.tech.length > 0 && (
+            <p className="border-t border-line pt-3 font-mono text-xs text-muted">{project.tech.join(" · ")}</p>
+          )}
+          <span className="mt-3 inline-flex items-center gap-1 font-sans text-sm font-semibold text-accent-text">
+            Case study <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+          </span>
         </div>
       </div>
     </article>

@@ -1,85 +1,66 @@
-import { Server, Bot, Workflow, LifeBuoy } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { MascotPanel, spriteFor } from "../Mascot";
 import { site, filled } from "@/lib/site";
+import { services } from "@/lib/services";
 
-const services = [
-  {
-    title: "FastAPI backends & APIs",
-    icon: Server,
-    examples: [
-      "REST APIs with authentication",
-      "PostgreSQL / Redis data layers, or Supabase",
-      "Deployment to production",
-    ],
-    tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "Supabase"],
-  },
-  {
-    title: "AI chatbots & agents",
-    icon: Bot,
-    examples: [
-      "LLM-powered assistants for your site or team",
-      "RAG: answers grounded in your own documents",
-      "Tool-calling agents that act on your systems",
-    ],
-    tech: ["LLM APIs", "RAG", "AI agents", "FastAPI"],
-  },
-  {
-    title: "Workflow automation with n8n",
-    icon: Workflow,
-    examples: [
-      "Lead capture into your CRM",
-      "Email, Slack and WhatsApp automations",
-      "Webhook-driven integrations between your tools",
-    ],
-    tech: ["n8n", "Webhooks", "REST APIs"],
-  },
-  {
-    title: "Production support & integrations",
-    icon: LifeBuoy,
-    examples: [
-      "Debugging live systems",
-      "Payment gateway fixes (Stripe, PayNow)",
-      "Twilio / WhatsApp messaging and third-party data sync",
-    ],
-    tech: ["Stripe", "PayNow", "Twilio", "WhatsApp"],
-  },
-];
+export function ServiceGrid() {
+  return (
+    <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((s) => {
+          const { color, role } = spriteFor(s.slug);
+          return (
+            <Link
+              key={s.slug}
+              href={`/services/${s.slug}`}
+              className="card lift group flex flex-col overflow-hidden"
+            >
+              <MascotPanel slug={s.slug} className="aspect-[4/3]" />
+              <div className="h-0.5" style={{ background: color }} />
+              <div className="flex flex-1 flex-col p-5">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+                  {role}
+                </p>
+                <h3 className="mt-1 text-lg font-semibold">{s.title}</h3>
+                <p className="mt-2 text-muted">{s.short}</p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {s.tech.map((t) => (
+                    <span key={t} className="tag">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <span className="mt-auto pt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-text">
+                  Learn more{" "}
+                  <ArrowRight
+                    size={16}
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+              </div>
+            </Link>
+          );
+        })}
+    </div>
+  );
+}
 
 export default function Services() {
   return (
-    <section id="services" className="scroll-mt-24">
-      <h2 className="text-5xl font-bold tracking-tight">SERVICES</h2>
-      <p className="text-zinc-400 mt-2 mb-12">What I can build or fix for you</p>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {services.map(({ title, icon: Icon, examples, tech }) => (
-          <div
-            key={title}
-            className="bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-[24px] p-7 border border-zinc-700 hover:border-orange-500 transition-all duration-300"
-          >
-            <div className="flex items-center gap-3 mb-5">
-              <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center flex-shrink-0">
-                <Icon size={24} className="text-orange-500" aria-hidden="true" />
-              </div>
-              <h3 className="text-xl font-bold">{title}</h3>
-            </div>
-            <ul className="space-y-2 mb-5">
-              {examples.map((e) => (
-                <li key={e} className="flex gap-3 text-sm text-zinc-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-2 flex-shrink-0" />
-                  {e}
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-wrap gap-2">
-              {tech.map((t) => (
-                <span key={t} className="text-xs text-zinc-300 border border-zinc-700 rounded-full px-3 py-1">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-      {filled(site.rate) && <p className="text-zinc-400 mt-6">Starting at {site.rate}</p>}
+    <section id="services" className="wrap reveal py-16 md:py-24">
+      <p className="eyebrow">Services</p>
+      <h2 className="h2 mt-2">What I build as a freelance Python developer</h2>
+      <p className="mt-3 max-w-[65ch] text-muted">
+        FastAPI developer, AI chatbot developer and n8n automation developer in
+        one person. New builds or <span className="hl">maintenance of systems you already run</span>.
+      </p>
+      <ServiceGrid />
+      {filled(site.rate) && (
+        <p className="mt-6 text-sm text-muted">
+          Starting at {site.rate}. Price is negotiable.
+        </p>
+      )}
     </section>
   );
 }

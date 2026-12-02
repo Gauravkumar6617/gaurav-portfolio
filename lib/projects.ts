@@ -6,7 +6,8 @@ export type Project = {
   slug: string;
   title: string;
   event?: string;
-  summary: string; // one line, used on cards and as the meta description
+  summary: string; // one sentence, outcome first; used on cards, meta description and llms.txt
+  updated: string; // ISO date, shown as "Last updated" and used in sitemap + schema
   problem: string;
   built: string[];
   result: string;
@@ -21,10 +22,11 @@ export type Project = {
 const all: Project[] = [
   {
     slug: "wrklyst",
+    updated: "2026-12-02",
     title: "wrklyst.com",
     event: "Live product · built and run solo",
     summary:
-      "Live tools platform with 110+ free PDF, image, writing and developer tools. Most run entirely in the browser, so files stay on the user's device.",
+      "Live tools platform with 110+ free PDF, image, writing and developer tools, built and run solo; most tools run entirely in the browser.",
     problem:
       "People need quick PDF, image and text tools without sign-ups, watermarks, paywalls or uploading private files to someone else's server.",
     built: [
@@ -43,18 +45,31 @@ const all: Project[] = [
   },
   {
     slug: "hookforge",
+    updated: "2026-12-02",
     title: "Hookforge",
-    summary: "Reliable webhook delivery engine with automatic retries and delivery tracking.", // [[TODO: refine one-line description]]
-    problem: "[[TODO: problem Hookforge solves]]",
-    built: ["Webhook delivery with automatic retries and delivery tracking.", "[[TODO: key features]]"],
-    result: "[[TODO: result]]",
-    tech: [], // [[TODO: tech]]
-    image: undefined, // [[TODO: screenshot { src, alt }]]
-    github: "[[TODO: Hookforge GitHub URL]]",
+    event: "Open source · webhook infrastructure",
+    summary:
+      "Webhook delivery engine: signed, retried and never lost. 60/60 events delivered after every worker was killed mid-send.",
+    problem:
+      "Webhook receivers go down, servers crash mid-send and retries create duplicates. Most apps lose events or deliver them twice without noticing.",
+    built: [
+      "Idempotent ingestion with INSERT … ON CONFLICT: 20 concurrent retries with one Idempotency-Key store exactly one event.",
+      "HMAC-SHA256 signed delivery, exponential backoff with jitter, a dead-letter queue and one-click replay.",
+      "PostgreSQL as the job queue (FOR UPDATE SKIP LOCKED) with leases, so crashed workers never lose or double-claim a job.",
+      "Per-endpoint filters, body templates, rate limits, a circuit breaker and zero-downtime secret rotation.",
+      "Inbound webhooks from Stripe, GitHub and 2C2P, verified and deduped before delivery.",
+      "A live sketch-style dashboard and an AI delivery debugger (Claude, read-only tools) that answers \"why is this endpoint failing?\" from real data.",
+    ],
+    result:
+      "Measured locally: 60 events behind a slow receiver, all workers killed after 1s and restarted. 60/60 delivered, 0 lost.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "Docker", "Claude API"],
+    image: undefined, // [[TODO: dashboard screenshot { src, alt }]]
+    github: "https://github.com/Gauravkumar6617/Hook_carrier",
     demo: "[[TODO: Hookforge demo URL]]",
   },
   {
     slug: "n8n-ai-lead-capture",
+    updated: "2026-12-02",
     title: "n8n AI lead-capture automation",
     draft: true, // [[TODO: set to false only once built]]
     summary: "[[TODO: description]]",
@@ -67,10 +82,11 @@ const all: Project[] = [
   },
   {
     slug: "magebroker",
+    updated: "2026-12-02",
     title: "MageBroker",
     event: "IBM Bob 2.0 Hackathon",
     summary:
-      "Python CLI that finds a store's upgrade blockers in one scan; an AI agent applies the safe fixes and re-verifies.",
+      "Python CLI and AI agent that cut a sample store's upgrade findings from 6 to 1 and raised its health score from 10 to 80.",
     problem:
       "Upgrading a Magento 2 store breaks on dependency problems: version conflicts, missing packages, platform blockers, circular or missing module load order, and duplicate DI preferences.",
     built: [
@@ -89,6 +105,7 @@ const all: Project[] = [
   },
   {
     slug: "relieftrace",
+    updated: "2026-12-02",
     title: "ReliefTrace",
     event: "DEV Weekend Challenge",
     summary:
@@ -114,6 +131,7 @@ const all: Project[] = [
   },
   {
     slug: "healthbridge",
+    updated: "2026-12-02",
     title: "HealthBridge",
     event: "Healthcare hackathon", // [[TODO: hackathon name]]
     summary:
@@ -131,6 +149,7 @@ const all: Project[] = [
   },
   {
     slug: "blogbyte",
+    updated: "2026-12-02",
     title: "BlogByte",
     summary:
       "Full-stack blog platform with Google/GitHub sign-in and a Groq-powered AI writing assistant.",

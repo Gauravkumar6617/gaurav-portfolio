@@ -1,24 +1,28 @@
+import Link from "next/link";
+import { aboutThirdPerson, quickFacts } from "@/lib/site";
+
+// Third person, answer-first, so assistants and search engines can quote it directly.
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-24">
-      <h2 className="text-4xl font-bold tracking-tight mb-6">ABOUT ME</h2>
-      <div className="space-y-4 text-zinc-300 text-lg leading-relaxed max-w-3xl">
-        <p>
-          I&apos;m Gaurav, a Python developer based in India. Since 2024 I&apos;ve worked at Singsys on
-          production systems: payment fixes and lab-results integrations on a healthcare platform,
-          WhatsApp OTP login, and keeping live e-commerce stores upgraded and secure.
-        </p>
-        <p>
-          Outside work I built and run{" "}
-          <a href="https://wrklyst.com" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300 underline">
-            wrklyst.com
-          </a>{" "}
-          on my own: a tools platform with 110+ free tools that I designed, built and operate.
-        </p>
-        <p>
-          As a freelancer I take on FastAPI backends, AI chatbots and agents, and n8n automations.
-          I work in IST (UTC+5:30), which overlaps with UK/EU mornings.
-        </p>
+    <section id="about" className="wrap reveal py-16 md:py-24">
+      <p className="eyebrow">About</p>
+      <h2 className="h2 mt-2">About Gaurav Kumar</h2>
+      <div className="mt-8 grid gap-10 md:grid-cols-[3fr_2fr]">
+        <div className="max-w-[70ch] space-y-4 text-lg text-muted">
+          {aboutThirdPerson.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Link href="/resume" className="btn-secondary">Read the full resume</Link>
+            <Link href="/pricing" className="btn-secondary">See pricing</Link>
+          </div>
+        </div>
+        <dl className="card divide-y divide-line self-start">
+          {quickFacts.map((f) => (
+            <div key={f.label} className="grid grid-cols-[110px_1fr] gap-3 px-5 py-3 text-sm">
+              <dt className="font-medium">{f.label}</dt>
+              <dd className="text-muted">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

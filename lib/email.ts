@@ -1,152 +1,36 @@
-// Lazy load nodemailer only if SMTP is configured
-async function getNodemailer() {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const nm = require("nodemailer");
-    return nm;
-  } catch (error) {
-    console.warn("Nodemailer not installed:", error);
-    return null;
-  }
-}
+// @ts-expect-error nodemailer ships no types (we skip @types/nodemailer to avoid another package)
+import nodemailer from "nodemailer";
 
 interface EmailParams {
   to: string;
   subject: string;
   html: string;
-  text?: string;
   replyTo?: string;
 }
 
-/**
- * Send email using Resend (recommended for production)
- */
-async function sendWithResend(params: EmailParams): Promise<boolean> {
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      },
-      body: JSON.stringify({
-        // Must be an address on a domain verified in Resend; onboarding@resend.dev only delivers to your own Resend account email.
-        from: process.env.RESEND_FROM || "Portfolio <onboarding@resend.dev>",
-        to: params.to,
-        reply_to: params.replyTo,
-        subject: params.subject,
-        html: params.html,
-      }),
-    });
-
-    return response.ok;
-  } catch (error) {
-    console.error("Resend email error:", error);
+// SMTP only (GoDaddy mailbox via SMTP_HOST/PORT/USER/PASS). Returns false instead of throwing.
+export async function sendEmail(params: EmailParams): Promise<boolean> {
+  const { SMTP_HOST, SMTP_PORT = "587", SMTP_USER, SMTP_PASS } = process.env;
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
+    console.warn("Email not configured: set SMTP_HOST, SMTP_PORT, SMTP_USER and SMTP_PASS");
     return false;
   }
-}
-
-/**
- * Send email using Gmail SMTP
- */
-async function sendWithGmail(params: EmailParams): Promise<boolean> {
   try {
-    const nodemailer = await getNodemailer();
-    if (!nodemailer) {
-      console.error("Nodemailer is required for Gmail SMTP");
-      return false;
-    }
-
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || "587"),
-      secure: process.env.SMTP_PORT === "465",
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
-
-    await transporter.sendMail({
-      from: process.env.SMTP_USER,
-      to: params.to,
-      subject: params.subject,
-      html: params.html,
-      text: params.text,
-      replyTo: params.replyTo,
-    });
-
+    await nodemailer
+      .createTransport({
+        host: SMTP_HOST,
+        port: Number(SMTP_PORT),
+        secure: SMTP_PORT === "465",
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+      })
+      .sendMail({ from: SMTP_USER, ...params });
     return true;
   } catch (error) {
-    console.error("Gmail SMTP error:", error);
+    console.error("SMTP error:", error);
     return false;
   }
 }
 
-/**
- * Send email using SendGrid
- */
-async function sendWithSendGrid(params: EmailParams): Promise<boolean> {
-  try {
-    const response = await fetch("https://api.sendgrid.com/v3/mail/send", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.SENDGRID_API_KEY}`,
-      },
-      body: JSON.stringify({
-        personalizations: [
-          {
-            to: [{ email: params.to }],
-          },
-        ],
-        from: {
-          email: process.env.SMTP_USER || "noreply@example.com",
-        },
-        ...(params.replyTo && { reply_to: { email: params.replyTo } }),
-        subject: params.subject,
-        content: [
-          {
-            type: "text/html",
-            value: params.html,
-          },
-        ],
-      }),
-    });
-
-    return response.ok;
-  } catch (error) {
-    console.error("SendGrid error:", error);
-    return false;
-  }
-}
-
-/**
- * Main function to send email - automatically detects which provider to use
- */
-export async function sendEmail(params: EmailParams): Promise<boolean> {
-  // Check which email service is configured
-  if (process.env.RESEND_API_KEY) {
-    return sendWithResend(params);
-  }
-
-  if (process.env.SMTP_USER && process.env.SMTP_PASS) {
-    return sendWithGmail(params);
-  }
-
-  if (process.env.SENDGRID_API_KEY) {
-    return sendWithSendGrid(params);
-  }
-
-  console.warn(
-    "No email service configured. Set RESEND_API_KEY, SMTP credentials, or SENDGRID_API_KEY in .env.local",
-  );
-  return false;
-}
-
-/**
- * Generate beautiful HTML email template for portfolio owner (admin)
- */
 export function generateAdminEmailHTML(
   name: string,
   email: string,

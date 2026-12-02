@@ -1,14 +1,15 @@
-const steps = ["Free 15-min call", "Fixed scope & quote", "Weekly updates", "Handover with docs"];
+import { site } from "@/lib/site";
 
 export default function HowIWork() {
   return (
-    <section id="how-i-work" className="scroll-mt-24">
-      <h2 className="text-4xl font-bold tracking-tight mb-8">HOW I WORK</h2>
-      <ol className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-        {steps.map((s, i) => (
-          <li key={s} className="border border-zinc-800 rounded-2xl p-5 flex items-center gap-4">
-            <span className="text-orange-500 font-black text-3xl">{i + 1}</span>
-            <span className="font-bold">{s}</span>
+    <section id="how-i-work" className="reveal py-16 md:py-24">
+      <p className="eyebrow">Process</p>
+      <h2 className="h2 mt-2">How I work</h2>
+      <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {site.process.map((s, i) => (
+          <li key={s} className="card flex items-center gap-4 p-5">
+            <span className="font-mono text-2xl font-semibold text-accent-text">{i + 1}</span>
+            <span className="font-medium">{s}</span>
           </li>
         ))}
       </ol>

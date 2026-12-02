@@ -1,34 +1,24 @@
-import type { Metadata } from "next";
-import Link from "next/link";
 import { projects } from "@/lib/projects";
+import { pageMeta } from "@/lib/seo";
+import { fmtDate, site } from "@/lib/site";
 import ProjectCard from "../components/ProjectCard";
+import Breadcrumbs from "../components/Breadcrumbs";
 
-const title = "Projects | Gaurav Kumar";
-const description =
-  "Projects by Gaurav Kumar: FastAPI backends, AI agents and automation tools, each with the problem, what was built and the result.";
+export const metadata = pageMeta({
+  title: "Work: FastAPI & AI automation projects",
+  description: "Case studies by Gaurav Kumar, freelance Python developer: FastAPI backends, AI agents and automation tools, each with problem, build and result.",
+  path: "/projects",
+});
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description,
-  alternates: { canonical: "/projects" },
-  openGraph: { url: "/projects", title, description, images: ["/opengraph-image"] },
-  twitter: { title, description },
-};
-
-export default function AllProjectsPage() {
+export default function WorkPage() {
   return (
-    <main className="min-h-screen bg-[#0a0a0a] text-white px-6 py-24">
-      <div className="max-w-5xl mx-auto">
-        <Link href="/" className="text-zinc-400 hover:text-white transition text-sm">
-          ← Back home
-        </Link>
-        <h1 className="text-5xl font-bold tracking-tight mt-6 mb-2">ALL PROJECTS</h1>
-        <p className="text-zinc-400 mb-12">Strongest first</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
-          {projects.map((p) => (
-            <ProjectCard key={p.slug} project={p} />
-          ))}
-        </div>
+    <main id="main" className="wrap py-10 md:py-16">
+      <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Work", path: "/projects" }]} />
+      <h1 className="mt-6 text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold tracking-tight">Work</h1>
+      <p className="mt-3 max-w-[65ch] text-lg text-muted">Every project with the problem, what I built and the result. Strongest first.</p>
+      <p className="mt-2 text-sm text-muted">Last updated <time dateTime={site.updated}>{fmtDate(site.updated)}</time></p>
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
       </div>
     </main>
   );

@@ -29,9 +29,15 @@ export const site = {
     contra: "[[TODO: Contra profile URL]]",
     fiverr: "[[TODO: Fiverr profile URL]]",
     booking: "[[TODO: Calendly/Cal.com link]]",
-    whatsapp: "[[TODO: WhatsApp click-to-chat link]]",
+    // Country code + number, e.g. "919876543210". All WhatsApp buttons stay hidden until this is set.
+    whatsappNumber: "919452778998",
   },
 };
+
+const waDigits = filled(site.links.whatsappNumber) ? site.links.whatsappNumber.replace(/\D/g, "") : "";
+export const whatsappUrl = waDigits
+  ? `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Gaurav, I found your portfolio and I'd like to discuss a project.")}`
+  : "";
 
 export const freelanceProfiles = [
   { name: "Upwork", url: site.links.upwork },

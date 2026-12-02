@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 
 const BUDGETS = ["Under $500", "$500–$2,000", "$2,000+", "Not sure yet"];
 
@@ -197,6 +197,16 @@ export default function Contact() {
           </a>
           .
         </p>
+        {whatsappUrl && (
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 mt-6 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-2xl transition"
+          >
+            Message me on WhatsApp
+          </a>
+        )}
       </div>
 
       <div className="max-w-2xl mx-auto">

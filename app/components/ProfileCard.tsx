@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { Flame, Mail, CalendarDays, MessageCircle, FileDown } from "lucide-react";
-import { site, filled } from "@/lib/site";
+import { site, filled, whatsappUrl } from "@/lib/site";
 import profile from "@/public/profile.png";
 
 const hasResume = existsSync(path.join(process.cwd(), "public", site.resumePath));
@@ -63,9 +63,9 @@ export const ProfileCard = () => (
           Book a call
         </a>
       )}
-      {filled(site.links.whatsapp) && (
+      {whatsappUrl && (
         <a
-          href={site.links.whatsapp}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full flex items-center justify-center gap-2 py-4 mb-3 rounded-2xl bg-green-600 text-white font-bold text-sm hover:bg-green-700 transition-all duration-300"

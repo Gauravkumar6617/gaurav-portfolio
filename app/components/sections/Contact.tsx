@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site, whatsappUrl } from "@/lib/site";
+import { WhatsAppIcon } from "../shared/WhatsAppButton";
 
 const BUDGETS = ["Under $500", "$500–$2,000", "$2,000+", "Not sure yet"];
 
@@ -202,8 +203,9 @@ export default function Contact() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-2xl transition"
+            className="inline-flex items-center gap-2 mt-6 bg-[#25D366] hover:brightness-95 text-black font-bold px-6 py-3 rounded-2xl transition"
           >
+            <WhatsAppIcon />
             Message me on WhatsApp
           </a>
         )}

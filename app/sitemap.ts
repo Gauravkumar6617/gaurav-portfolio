@@ -1,15 +1,12 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+import { projects } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    const baseUrl = 'https://gaurav-portfolio.vercel.app';
-
-    return [
-        {
-            url: baseUrl,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 1,
-        },
-        // Add other routes if they exist, e.g., /projects, /blog
-    ];
+  const lastModified = new Date();
+  return [
+    { url: SITE_URL, lastModified, priority: 1 },
+    { url: `${SITE_URL}/projects`, lastModified, priority: 0.8 },
+    ...projects.map((p) => ({ url: `${SITE_URL}/projects/${p.slug}`, lastModified, priority: 0.7 })),
+  ];
 }

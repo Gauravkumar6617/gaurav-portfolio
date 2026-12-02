@@ -2,74 +2,40 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/shared/Navbar";
+import { SITE_URL, site } from "@/lib/site";
 
-// Professional font choice to match the Sawad template
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Gaurav Kumar | Software Engineer Portfolio",
+    default: site.metaTitle,
     template: "%s | Gaurav Kumar",
   },
-  description: "Full Stack Developer specializing in React.js, Express.js, and FastAPI. Building and integrating web applications and APIs.",
-  keywords: [
-    "Gaurav Kumar",
-    "Software Engineer",
-    "Full Stack Developer",
-    "React Developer",
-    "Express.js",
-    "Next.js",
-    "React",
-    "FastAPI",
-    "Python Developer",
-    "API Integration",
-    "Portfolio",
-  ],
-  authors: [{ name: "Gaurav Kumar" }],
-  creator: "Gaurav Kumar",
+  description: site.metaDescription,
+  authors: [{ name: site.name, url: SITE_URL }],
+  creator: site.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gaurav-portfolio.vercel.app", // Fallback URL, should be updated with actual domain
-    title: "Gaurav Kumar | Software Engineer",
-    description: "Full Stack Developer specializing in React.js, Express.js, and FastAPI.",
-    siteName: "Gaurav Kumar Portfolio",
-    images: [
-      {
-        url: "/profile.png",
-        width: 1200,
-        height: 630,
-        alt: "Gaurav Kumar Portfolio",
-      },
-    ],
+    siteName: "Gaurav Kumar",
+    title: site.metaTitle,
+    description: site.metaDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Gaurav Kumar | Software Engineer",
-    description: "Full Stack Developer specializing in React.js, Express.js, and FastAPI.",
-    images: ["/profile.png"],
-    creator: "@gauravkumar", // Placeholder twitter handle
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    title: site.metaTitle,
+    description: site.metaDescription,
   },
   icons: {
     icon: `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50%' y='55%' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, sans-serif' font-size='85' font-weight='900' fill='%23f97316'>G</text></svg>`,
-    apple: "/icons/apple-touch-icon.png", // Recommended for professional sites
   },
   manifest: "/manifest.json",
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -77,9 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body
-        className={`${jakarta.className} bg-[#0a0a0a] text-white antialiased`}
-      >
+      <body className={`${jakarta.className} bg-[#0a0a0a] text-white antialiased`}>
         <Navbar />
         {children}
       </body>

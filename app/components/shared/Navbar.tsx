@@ -1,8 +1,16 @@
 "use client";
 
-import { Home, User, Briefcase, FolderGit2, Mail } from "lucide-react";
-import { useState } from "react";
+import { Home, Wrench, Briefcase, FolderGit2, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+
+const items = [
+  { id: "hero", label: "Home", Icon: Home },
+  { id: "services", label: "Services", Icon: Wrench },
+  { id: "experience", label: "Experience", Icon: Briefcase },
+  { id: "projects", label: "Projects", Icon: FolderGit2 },
+  { id: "contact", label: "Contact", Icon: Mail },
+];
 
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("hero");
@@ -10,12 +18,27 @@ export default function Navbar() {
   const router = useRouter();
   const isHome = pathname === "/";
 
+  // Highlight whichever section is crossing the middle of the viewport.
+  useEffect(() => {
+    if (!isHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) if (e.isIntersecting) setActiveSection(e.target.id);
+      },
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    for (const { id } of items) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [isHome]);
+
   const scrollToSection = (id: string) => {
     if (!isHome) {
       router.push(`/#${id}`);
       return;
     }
-    setActiveSection(id);
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
@@ -23,38 +46,17 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+    <nav aria-label="Main" className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
       <div className="flex items-center gap-3 bg-[#1a1a1a]/80 backdrop-blur-lg px-4 py-2 rounded-2xl border border-white/10 shadow-2xl">
-        <NavItem
-          icon={<Home size={18} />}
-          label="Home"
-          active={isHome && activeSection === "hero"}
-          onClick={() => scrollToSection("hero")}
-        />
-        <NavItem
-          icon={<User size={18} />}
-          label="About"
-          active={isHome && activeSection === "experience"}
-          onClick={() => scrollToSection("experience")}
-        />
-        <NavItem
-          icon={<Briefcase size={18} />}
-          label="Skills"
-          active={isHome && activeSection === "skills"}
-          onClick={() => scrollToSection("skills")}
-        />
-        <NavItem
-          icon={<FolderGit2 size={18} />}
-          label="Projects"
-          active={isHome && activeSection === "projects"}
-          onClick={() => scrollToSection("projects")}
-        />
-        <NavItem
-          icon={<Mail size={18} />}
-          label="Contact"
-          active={isHome && activeSection === "contact"}
-          onClick={() => scrollToSection("contact")}
-        />
+        {items.map(({ id, label, Icon }) => (
+          <NavItem
+            key={id}
+            icon={<Icon size={18} aria-hidden="true" />}
+            label={label}
+            active={isHome && activeSection === id}
+            onClick={() => scrollToSection(id)}
+          />
+        ))}
       </div>
     </nav>
   );
@@ -75,10 +77,12 @@ function NavItem({
     <button
       onClick={onClick}
       title={label}
+      aria-label={label}
+      aria-current={active ? "true" : undefined}
       className={`p-2.5 rounded-xl cursor-pointer transition-all ${
         active
           ? "bg-white text-black"
-          : "text-zinc-500 hover:text-white hover:bg-zinc-800"
+          : "text-zinc-400 hover:text-white hover:bg-zinc-800"
       }`}
     >
       {icon}

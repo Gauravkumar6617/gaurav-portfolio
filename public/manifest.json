@@ -1,7 +1,7 @@
 {
     "name": "Gaurav Kumar Portfolio",
     "short_name": "Gaurav Portfolio",
-    "description": "Software Engineer specializing in Python, FastAPI, Next.js, and Machine Learning.",
+    "description": "Python backend & AI automation developer: FastAPI APIs, AI chatbots and n8n workflows.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#0a0a0a",

@@ -1,100 +1,40 @@
-import { Code2, Brain, Database, Zap } from "lucide-react";
+import { Code2, Bot, Database, Zap, Server } from "lucide-react";
 
 const skillCategories = [
-  {
-    title: "Frontend",
-    icon: Zap,
-    skills: ["React.js", "Next.js", "Tailwind CSS"],
-  },
-  {
-    title: "Backend",
-    icon: Brain,
-    skills: ["Express.js", "FastAPI", "Node.js", "REST API Integration"],
-  },
-  {
-    title: "Programming",
-    icon: Code2,
-    skills: ["JavaScript", "TypeScript", "Python", "SQL"],
-  },
+  { title: "Backend", icon: Server, skills: ["Python", "FastAPI", "Express.js", "Node.js", "REST APIs"] },
+  { title: "AI & Automation", icon: Bot, skills: ["LLM APIs", "AI agents", "RAG", "n8n"] },
   {
     title: "Database & Tools",
     icon: Database,
-    skills: ["MongoDB", "PostgreSQL", "Git"],
+    skills: ["PostgreSQL", "Redis", "Supabase", "Git"],
   },
-];
-
-const learning = [
-  "AI & LLM API Integration",
-  "RAG Basics",
-  "Docker",
-  "System Design",
+  { title: "Frontend", icon: Zap, skills: ["React", "Next.js", "Tailwind CSS"] },
+  { title: "Languages", icon: Code2, skills: ["Python", "JavaScript", "TypeScript", "SQL"] },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="max-w-7xl mx-auto px-6 py-24">
-      <div className="text-center mb-16">
-        <h2 className="text-5xl md:text-7xl font-black tracking-tighter mb-6">
-          SKILLS &{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
-            EXPERTISE
-          </span>
-        </h2>
-        <p className="text-zinc-400 text-lg max-w-2xl mx-auto">
-          The tools I use to build and integrate modern web applications
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-        {skillCategories.map((category, idx) => {
-          const Icon = category.icon;
-          return (
-            <div
-              key={idx}
-              className="bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-[24px] p-8 border border-zinc-700 hover:border-orange-500 transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/10"
-            >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center">
-                  <Icon size={24} className="text-orange-500" />
-                </div>
-                <h3 className="text-xl font-bold">{category.title}</h3>
+    <section id="skills" className="scroll-mt-24">
+      <h2 className="text-5xl font-bold tracking-tight">SKILLS</h2>
+      <p className="text-zinc-400 mt-2 mb-12">The stack I build and support production systems with</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {skillCategories.map(({ title, icon: Icon, skills }) => (
+          <div key={title} className="bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-[24px] p-7 border border-zinc-700">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-12 h-12 rounded-lg bg-orange-500/10 flex items-center justify-center">
+                <Icon size={24} className="text-orange-500" aria-hidden="true" />
               </div>
-              <div className="space-y-3">
-                {category.skills.map((skill, skillIdx) => (
-                  <div
-                    key={skillIdx}
-                    className="flex items-center gap-3 group cursor-pointer"
-                  >
-                    <div className="w-2 h-2 rounded-full bg-orange-500 group-hover:scale-150 transition-transform" />
-                    <span className="text-zinc-300 group-hover:text-white transition-colors text-sm">
-                      {skill}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <h3 className="text-xl font-bold">{title}</h3>
             </div>
-          );
-        })}
-      </div>
-
-      {/* Learning Section */}
-      <div className="bg-gradient-to-br from-orange-600/20 to-red-600/20 border border-orange-500/30 rounded-2xl p-8">
-        <h3 className="text-2xl font-black mb-6 text-orange-400">
-          Currently Learning
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {learning.map((item, idx) => (
-            <div
-              key={idx}
-              className="flex items-center gap-3 p-4 bg-black/40 rounded-lg border border-orange-500/20"
-            >
-              <div className="w-2 h-2 rounded-full bg-orange-400 flex-shrink-0" />
-              <span className="text-orange-100 text-sm font-medium">
-                {item}
-              </span>
+            <div className="flex flex-wrap gap-2">
+              {skills.map((s) => (
+                <span key={s} className="text-sm text-zinc-200 border border-zinc-700 rounded-full px-3 py-1">
+                  {s}
+                </span>
+              ))}
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

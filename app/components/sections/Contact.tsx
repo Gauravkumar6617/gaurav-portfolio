@@ -1,10 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/lib/site";
+
+const BUDGETS = ["Under $500", "$500–$2,000", "$2,000+", "Not sure yet"];
 
 interface FormData {
   name: string;
   email: string;
+  budget: string;
   subject: string;
   message: string;
 }
@@ -41,10 +45,11 @@ const InputField: React.FC<InputFieldProps> = ({
   fieldErrors,
 }) => (
   <div>
-    <label className="text-sm font-semibold text-zinc-300 mb-2 block">
+    <label htmlFor={name} className="text-sm font-semibold text-zinc-300 mb-2 block">
       {label}
     </label>
     <input
+      id={name}
       name={name}
       type={type}
       placeholder={placeholder}
@@ -72,6 +77,7 @@ export default function Contact() {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
+    budget: "",
     subject: "",
     message: "",
   });
@@ -121,7 +127,7 @@ export default function Contact() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -155,9 +161,9 @@ export default function Contact() {
       if (response.ok) {
         setFormState({
           status: "success",
-          message: "✅ Message sent successfully! We'll get back to you soon.",
+          message: "✅ Message sent. I'll reply to your email soon.",
         });
-        setFormData({ name: "", email: "", subject: "", message: "" });
+        setFormData({ name: "", email: "", budget: "", subject: "", message: "" });
         setFieldErrors({});
       } else {
         setFormState({
@@ -165,28 +171,31 @@ export default function Contact() {
           message: data.error || "Failed to send message. Please try again.",
         });
       }
-    } catch (error) {
+    } catch {
       setFormState({
         status: "error",
-        message: "⚠️ An error occurred. Please try again later.",
+        message: `⚠️ Couldn't send your message. Please email me at ${site.links.email}.`,
       });
     }
   };
 
   
   return (
-    <section id="contact" className="w-full py-24">
+    <section id="contact" className="w-full py-24 scroll-mt-24">
       <div className="text-center mb-16">
         <h2 className="text-6xl md:text-8xl font-black tracking-tighter mb-6 leading-none">
-          LET'S{" "}
+          LET&apos;S{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-red-500">
             WORK
           </span>{" "}
           <br /> TOGETHER
         </h2>
         <p className="text-zinc-400 text-lg max-w-xl mx-auto">
-          Have a project in mind? Let's collaborate and create something
-          amazing.
+          Tell me what you need built or fixed. Or email me directly at{" "}
+          <a href={`mailto:${site.links.email}`} className="text-orange-400 hover:text-orange-300 underline">
+            {site.links.email}
+          </a>
+          .
         </p>
       </div>
 
@@ -196,7 +205,7 @@ export default function Contact() {
             <InputField
               name="name"
               label="Full Name"
-              placeholder="Gaurav Kumar"
+              placeholder="Your name"
               value={formData.name}
               onChange={handleChange}
               fieldErrors={fieldErrors}
@@ -205,11 +214,31 @@ export default function Contact() {
               name="email"
               label="Email Address"
               type="email"
-              placeholder="gaurav@example.com"
+              placeholder="you@company.com"
               value={formData.email}
               onChange={handleChange}
               fieldErrors={fieldErrors}
             />
+          </div>
+
+          <div>
+            <label htmlFor="budget" className="text-sm font-semibold text-zinc-300 mb-2 block">
+              Budget <span className="text-zinc-400 font-normal">(optional)</span>
+            </label>
+            <select
+              id="budget"
+              name="budget"
+              value={formData.budget}
+              onChange={handleChange}
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-2xl px-6 py-4 focus:outline-none focus:border-orange-500 transition-colors"
+            >
+              <option value="">Select a range</option>
+              {BUDGETS.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
+            </select>
           </div>
 
           <InputField
@@ -223,7 +252,7 @@ export default function Contact() {
 
           <div>
             <div className="flex justify-between items-center mb-2">
-              <label className="text-sm font-semibold text-zinc-300">
+              <label htmlFor="message" className="text-sm font-semibold text-zinc-300">
                 Message
               </label>
               <span className={`text-xs font-medium ${
@@ -231,12 +260,13 @@ export default function Contact() {
                   ? 'text-red-400' 
                   : formData.message.length > 800 
                   ? 'text-orange-400' 
-                  : 'text-zinc-500'
+                  : 'text-zinc-400'
               }`}>
                 {formData.message.length}/1000
               </span>
             </div>
             <textarea
+              id="message"
               name="message"
               placeholder="Tell me more about your project..."
               rows={5}
@@ -269,6 +299,7 @@ export default function Contact() {
 
           {formState.message && (
             <div
+              role={formState.status === "error" ? "alert" : "status"}
               className={`p-4 rounded-xl text-center text-sm font-medium transition-all ${
                 formState.status === "success"
                   ? "bg-green-500/20 border border-green-500/50 text-green-300"

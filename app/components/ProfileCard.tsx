@@ -68,7 +68,7 @@ export const ProfileCard = () => (
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-2 py-4 mb-3 rounded-2xl bg-green-600 text-white font-bold text-sm hover:bg-green-700 transition-all duration-300"
+          className="w-full flex items-center justify-center gap-2 py-4 mb-3 rounded-2xl bg-green-700 text-white font-bold text-sm hover:bg-green-800 transition-all duration-300"
         >
           <MessageCircle size={18} aria-hidden="true" />
           Chat on WhatsApp

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "./components/sections/Hero";
 import Services from "./components/sections/Services";
+import About from "./components/sections/About";
 import Experience from "./components/sections/Experience";
 import Projects from "./components/sections/Projects";
 import HowIWork from "./components/sections/HowIWork";
@@ -51,6 +52,7 @@ export default function HomePage() {
         <div className="order-3 lg:order-none lg:col-span-8 flex flex-col min-w-0">
           <div className="space-y-32">
             <Services />
+            <About />
             <Experience />
             <Projects />
             <HowIWork />

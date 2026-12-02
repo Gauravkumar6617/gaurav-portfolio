@@ -1,12 +1,13 @@
 "use client";
 
-import { Home, Wrench, Briefcase, FolderGit2, Mail } from "lucide-react";
+import { Home, Wrench, User, Briefcase, FolderGit2, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 const items = [
   { id: "hero", label: "Home", Icon: Home },
   { id: "services", label: "Services", Icon: Wrench },
+  { id: "about", label: "About", Icon: User },
   { id: "experience", label: "Experience", Icon: Briefcase },
   { id: "projects", label: "Projects", Icon: FolderGit2 },
   { id: "contact", label: "Contact", Icon: Mail },

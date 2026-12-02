@@ -202,7 +202,7 @@ export default function Contact() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-6 bg-green-600 hover:bg-green-700 text-white font-bold px-6 py-3 rounded-2xl transition"
+            className="inline-flex items-center gap-2 mt-6 bg-green-700 hover:bg-green-800 text-white font-bold px-6 py-3 rounded-2xl transition"
           >
             Message me on WhatsApp
           </a>

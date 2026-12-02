@@ -1,4 +1,4 @@
-// Projects, strongest first. Fields still containing "[[TODO" are hidden on the site.
+// Projects, strongest first (wrklyst leads: it is live, in production and built solo). Fields still containing "[[TODO" are hidden on the site.
 // `draft: true` keeps a project off the site entirely.
 import { filled } from "./site";
 
@@ -19,6 +19,28 @@ export type Project = {
 };
 
 const all: Project[] = [
+  {
+    slug: "wrklyst",
+    title: "wrklyst.com",
+    event: "Live product · built and run solo",
+    summary:
+      "Live tools platform with 110+ free PDF, image, writing and developer tools. Most run entirely in the browser, so files stay on the user's device.",
+    problem:
+      "People need quick PDF, image and text tools without sign-ups, watermarks, paywalls or uploading private files to someone else's server.",
+    built: [
+      "110+ tools across PDF, image, writing, developer, security and sharing categories. Most run fully in the browser in JavaScript, with no upload.",
+      "Server-side processing only where a tool needs it (split PDF, PDF/A, PDF to HTML); the uploaded file is deleted as soon as it is processed.",
+      "File transfer, optional accounts with self-serve data export and deletion, and a blog.",
+      "Designed, built and operated end to end on my own.",
+    ],
+    result: "Live in production at wrklyst.com with 110+ tools and 49 blog articles.", // [[TODO: add monthly users once you want to share them]]
+    tech: ["Next.js", "JavaScript", "Vercel"], // [[TODO: add the server-side PDF stack]]
+    image: {
+      src: "/projects/wrklyst.png",
+      alt: "Wrklyst home page: 'Free PDF, image and text tools that work in your browser', with a tool search box and the most-used tools list",
+    },
+    demo: "https://wrklyst.com",
+  },
   {
     slug: "hookforge",
     title: "Hookforge",
@@ -106,18 +128,6 @@ const all: Project[] = [
     image: undefined, // [[TODO: HealthBridge screenshot { src, alt }]]
     github: "[[TODO: HealthBridge GitHub URL]]",
     demo: "[[TODO: HealthBridge demo URL]]",
-  },
-  {
-    slug: "wrklyst",
-    title: "wrklyst.com",
-    summary:
-      "Browser-based online tools platform with 110+ free PDF, image, writing, developer, security and sharing tools. Built and run solo.", // [[TODO: confirm description and tool count]]
-    problem: "[[TODO: problem wrklyst solves]]",
-    built: ["Built and operated end to end as a solo developer."],
-    result: "[[TODO: result, e.g. monthly users]]",
-    tech: [], // [[TODO: tech]]
-    image: undefined, // [[TODO: wrklyst screenshot { src, alt }]]
-    demo: "https://wrklyst.com",
   },
   {
     slug: "blogbyte",
